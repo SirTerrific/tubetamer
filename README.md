@@ -213,7 +213,7 @@ Block `youtube.com` and `googlevideo.com` in your DNS resolver (Pi-hole, AdGuard
 
 If you find TubeTamer useful:
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?logo=buymeacoffee)](https://buymeacoffee.com/menelikiii)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
 ## License
 
