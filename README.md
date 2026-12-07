@@ -20,6 +20,8 @@
   <a href="https://github.com/SirTerrific/tubetamer/actions/workflows/docker-publish.yaml"><img src="https://github.com/SirTerrific/tubetamer/actions/workflows/docker-publish.yaml/badge.svg?branch=main" alt="Test and Publish"></a>
   <a href="https://github.com/SirTerrific/tubetamer/actions/workflows/android-tv.yaml"><img src="https://github.com/SirTerrific/tubetamer/actions/workflows/android-tv.yaml/badge.svg?branch=main" alt="Android TV Tests"></a>
   <a href="https://github.com/users/SirTerrific/packages/container/package/tubetamer"><img src="https://img.shields.io/github/v/release/SirTerrific/tubetamer?label=docker&logo=docker&logoColor=white" alt="Docker image version"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/SirTerrific/tubetamer"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-linux%2Famd64%20%7C%20linux%2Farm64-lightgrey">
 </p>
 
 ---
