@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e69810c6687e1c963c7720813b03cf9eb22e22f75afde3c70a8d07329d219869",
+  "pageVersion": "sha256:fcb3a0acad7f674c099bd09983720d35f36946bec08e79815d9d8b230d248a18",
   "claims": [
     {
       "id": "claim_6f86e5b5dc05479bb05cad559b346fec",
       "statement": "TubeTamer is a fork of BrainRotGuard; parents approve requests via Telegram and the server downloads approved videos with yt-dlp for local playback.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:8c4df2a800896a369848df68126d35578523be67982a6b4e4b7c1804cd49a511"
+          "resource": "repo://README.md#L89-L117",
+          "version": "repo-lines-v1:sha256:90285e51e5780562db8eea2cb900fadf060619a99405632d16dd97735a7a9adb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlY2VlM2UzOGU3ZGMxMWQ1ZTUxNjdkZTZjM2Q5YjZiM2MwNDJmY2IzNzQ1NDQzY2Y2ZTIzODZkY2EwNGRhZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NWZhMDg4NmZmNGJkOGM2OGZmOGU0MTdkNjhlNjUwYWFkNWQ0MmQ3NTY1YjNjYjJjNGMxYzM1YjRmNjk1ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWQ2ODU3MmI2ZTFmNjg1Yjk5ZWExOTIwODlkYWIwMjk1NmZiMjAwMmE4Y2M2YzNjOTE4NGI4YjM3YmFhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MjJiOTYxMzY0OGUxZmQwNjVlMzVlM2I3NGU5NWIwZmVkMTQyMjQxOTkzM2E1ZDgzYzgyMjNhYzk3ZDIwMTAifQ"
         }
       ]
     },
     {
       "id": "claim_7a26d43fc3c7435e94bf975d1a8d903d",
-      "statement": "The current version is 1.3.3.",
+      "statement": "The current version is 1.4.0.",
       "evidence": [
         {
-          "resource": "repo://version.py",
-          "version": "repo-file-v1:sha256:562ea89b72889a52ac4bf5a0e428d48187dfa22db3c7b4fe4913e79c62f41bb3"
+          "resource": "repo://version.py#L1-L1",
+          "version": "repo-lines-v1:sha256:f148686045c7b3539a8bb056fc4c419aec169d123ec8c1bfbb57d0017322cc74:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE0ODY4NjA0NWM3YjM1MzlhOGJiMDU2ZmM0YzQxOWFlYzE2OWQxMjNlYzhjMWJmYmI1N2QwMDE3MzIyY2M3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE0ODY4NjA0NWM3YjM1MzlhOGJiMDU2ZmM0YzQxOWFlYzE2OWQxMjNlYzhjMWJmYmI1N2QwMDE3MzIyY2M3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "statement": "Quick start uses git clone, .env and config.yaml copies and docker compose up -d; the pre-built image is ghcr.io/sirterrific/tubetamer:latest for amd64 and arm64.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:8c4df2a800896a369848df68126d35578523be67982a6b4e4b7c1804cd49a511"
+          "resource": "repo://README.md#L152-L178",
+          "version": "repo-lines-v1:sha256:cdbf0733149ff4ef43e69945f59546686e6ccd5458255bd849ee827824511996:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYjk5YjNmOTBjN2U2MmYxZGVlZGM2MjBhOTFlZmFlYWY4Y2ExNTY1MDBkZjgyNzM3MmFjNmRkODQzNmJiYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZmRhMzQwYjY2MjRhMGIyOTQ3YzA1OWE1OTVmMDYwNzdjMDgxZTIxMzc2YzYyN2UxNTA4NGM5YjBiZTlmYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YmZmMzk4MDcyYTBmNDRjZTIyOWY3Njk1NThkZWFlNzdhNmM0ZDliYmU1YjA0OWI3YzdmYjI0MzY2NjFiOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMjBkOWY3ZTA4N2ZkN2M5ODFiZGY1ZGI3ODBkODZhOTRmYTZhMThkNzY0N2M4NWMwMjhlZmY3MzYyOTgyNmQifQ"
         }
       ]
     },
@@ -47,8 +47,8 @@
       "statement": "main.py wires the database, bot, downloader and FastAPI server in one process.",
       "evidence": [
         {
-          "resource": "repo://main.py",
-          "version": "repo-file-v1:sha256:1d73de1ff442c3706a522349c0d39b3ad53cb593965cef2b49463197eb40b684"
+          "resource": "repo://main.py#L55-L166",
+          "version": "repo-lines-v1:sha256:b303675b807ef599a3c9f51e8c748c72ff7655cc1362fb8c0b71520fc2a89c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNjVmNjA2NjgxYmJjYzUxOGQ1YWQ5YzY0ZGI2YjJkZjFjMzc0MGUwNzUxZTAwOWFhMjZlODZlOTljMTRjNmM3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNjQ4ZDUxYWI3OTQ5ZjM3ZTlhYjFlMDZmNTc4ZTM1YmJhYzY3NDFkODZjZGM3NWY4YmRlMGY1OTYxOThjM2YwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjY2RiYWEzNDYzMGFkZWU4NThjNGNmMmEwMzljZDY1ZmQ2ZTI2Y2M5MzU0OGE5ZDQ1NWY2OWFiYjViNjZlY2IzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmZWNjMmUzODM4ODc0ODFmMDkzZjRkMmZhMzNhZDU4Y2RlNDNjMjNiODc0NzYxYjU1MWI4M2I0Y2VmMDMxOWE4In0"
         }
       ]
     },
@@ -57,14 +57,14 @@
       "statement": "The README presents an Android TV app as a native TubeTamer client with profile and PIN login, rows, search and requests, and full-screen playback from the server with the same time limits.",
       "evidence": [
         {
-          "resource": "repo://README.md#L111-L111",
-          "version": "repo-lines-v1:sha256:e26e90ef6fe146e4ab1eca5e18f0ec097443a20bb36a186a4e682b801577b115:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI2ZTkwZWY2ZmUxNDZlNGFiMWVjYTVlMThmMGVjMDk3NDQzYTIwYmIzNmExODZhNGU2ODJiODAxNTc3YjExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI2ZTkwZWY2ZmUxNDZlNGFiMWVjYTVlMThmMGVjMDk3NDQzYTIwYmIzNmExODZhNGU2ODJiODAxNTc3YjExNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg2N2VhNDQzNmQzNDY0MTUzZDI4MDk4MGEzNmRlY2E0ZDVlMWNkZjdlZGVlOWVlOTkzNmZlYmFiOWM0YjlhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJhZTA3Y2RhOTAxMTlkMDA3ZThjOWI4ZGYwZTdkNjZiYjEyZTQ5OGRkYjQzYTk3ZjFjYTFiYWU0MGZkODU0MyJ9"
+          "resource": "repo://README.md#L117-L117",
+          "version": "repo-lines-v1:sha256:195fa0886ff4bd8c68ff8e417d68e650aad5d42d7565b3cb2c4c1c35b4f695f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk1ZmEwODg2ZmY0YmQ4YzY4ZmY4ZTQxN2Q2OGU2NTBhYWQ1ZDQyZDc1NjViM2NiMmM0YzFjMzViNGY2OTVmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk1ZmEwODg2ZmY0YmQ4YzY4ZmY4ZTQxN2Q2OGU2NTBhYWQ1ZDQyZDc1NjViM2NiMmM0YzFjMzViNGY2OTVmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EyZDQ4YzQ0YzQwZjRkZmI5ZDQ5MmJkMDU3Y2U4ZjhlZWVjYTM4YzlkMjU1NmFhYTBmNWJjNmYyZGQ2ZmJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQyMmI5NjEzNjQ4ZTFmZDA2NWUzNWUzYjc0ZTk1YjBmZWQxNDIyNDE5OTMzYTVkODNjODIyM2FjOTdkMjAxMCJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

@@ -1,10 +1,12 @@
 ---
 type: "Reference"
 title: "Kid-facing web app"
+description: "FastAPI routes, middleware, caching, streaming and PWA of the web app."
+tags: [web, fastapi, auth, cache, pwa, api-v1]
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-833e692518af9eeaf8564cc6
     resource: repo://main.py
@@ -22,7 +24,7 @@ sources:
     resource: repo://web/routers/ytproxy.py
   - id: openwiki-source-d70f86c0012745d8bb0f1033
     resource: repo://web/static/service-worker.js
-generated: { by: "claude-code", at: "2026-10-27T17:59:33.551Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # Kid-facing web app
@@ -53,7 +55,7 @@ Sessions use Starlette's `SessionMiddleware` (signed cookie, 24-hour `max_age`, 
 
 | Router | Routes | Purpose |
 |---|---|---|
-| `auth.py` | `GET/POST /login`, `GET /switch-profile` | Profile picker and PIN check, then switching profile |
+| `auth.py` | `GET/POST /login`, `GET /switch-profile` | Profile picker and PIN check, then switching profile. Every sign-in goes through `_sign_in`, which also drops the stored PIN fingerprint |
 | `profile.py` | `POST /api/locale`, `POST /api/avatar` | UI language ([Localization](i18n.md)) and avatar icon and color |
 | `pages.py` | `/`, `/activity`, `/requests`, `/history`, `GET /api/history` | Home page with the catalog, today's activity and time budget, the child's requests, and watch history in date groups |
 | `catalog.py` | `GET /api/catalog`, `GET /api/catalog/status` | Paged catalog for "Show more" and infinite scroll, and cache status |
@@ -66,7 +68,7 @@ Sessions use Starlette's `SessionMiddleware` (signed cookie, 24-hour `max_age`, 
 
 ### Search and requests
 
-`/search` queries YouTube through the extractor (see [YouTube integration](youtube.md)) and drops results from blocked channels and titles that match a word filter. It hides Shorts unless Shorts are enabled for the profile. It also logs the query for the parent's activity report. `POST /request` stores the video as `pending` and calls the notify callback so the bot messages the parent. The child is sent to `/pending/{id}`, which polls `/api/status/{id}` every few seconds (`poll_interval`) and moves to the watch page after approval.
+`/search` queries YouTube through the extractor (see [YouTube integration](youtube.md)) and drops results from blocked channels and titles that match a word filter. It hides Shorts unless Shorts are enabled for the profile. It also logs the query for the parent's activity report. `POST /request` stores the video as `pending` and calls the notify callback so the bot messages the parent. Requesting a video that is already pending re-sends the notification only if the last one is more than 10 minutes old (`RENOTIFY_AFTER`, tracked in memory per process). The child is sent to `/pending/{id}`, which polls `/api/status/{id}` every few seconds (`poll_interval`) and moves to the watch page after approval.
 
 ### Watching and time limits
 
@@ -84,17 +86,17 @@ With local playback on, approved videos are downloaded by yt-dlp to disk (see [Y
 
 ### Thumbnail proxy
 
-The child's device may not reach YouTube. `/thumb/{id}` fetches `i.ytimg.com/vi/{id}/{variant}.jpg` once, stores it under `db/thumbs` (configurable through `thumb_dir`) and serves it from disk with a one-week immutable cache header. `maxresdefault` falls back to `hqdefault`. A missing variant leaves a `.404` marker so YouTube is not asked again. Writes use a temporary file and an atomic replace.
+The child's device may not reach YouTube. `/thumb/{id}` fetches `i.ytimg.com/vi/{id}/{variant}.jpg` once, stores it under `db/thumbs` (configurable through `thumb_dir`) and serves it from disk with a one-week immutable cache header. Cached files older than 30 days are pruned hourly by `prune_thumb_cache` and fetched again on the next view. `maxresdefault` falls back to `hqdefault`. A missing variant leaves a `.404` marker so YouTube is not asked again. Writes use a temporary file and an atomic replace.
 
 ### Native client API (`/api/v1`)
 
-The Android TV app (`android-tv/`) talks to these JSON routes. Video cards carry only `video_id`, `title`, `channel_name`, `channel_id`, `duration`, `category`, `is_short`, `progress_seconds` and a `thumbnail` path (`/thumb/{id}`, fetched with the same bearer).
+The [Android apps](android-tv.md) (`android-tv/`) talk to these JSON routes. Video cards carry only `video_id`, `title`, `channel_name`, `channel_id`, `duration`, `category`, `is_short`, `progress_seconds` and a `thumbnail` path (`/thumb/{id}`, fetched with the same bearer).
 
 | Route | Auth | Purpose |
 |---|---|---|
 | `GET /api/v1/info` | none | App name, version, `api_version`, local playback flag, default locale |
 | `GET /api/v1/profiles` | none | Profiles for the picker, with `has_pin` but never the PIN |
-| `POST /api/v1/auth/login` | none, 5/hour | Profile id + PIN for a one-year bearer token, stored only as a SHA-256 hash |
+| `POST /api/v1/auth/login` | none, 5/min and 20/hour | Profile id + PIN for a one-year bearer token, stored only as a SHA-256 hash |
 | `POST /api/v1/auth/logout` | bearer | Revokes the token |
 | `GET /api/v1/me` | bearer | Profile behind the token |
 | `GET /api/v1/home?limit=` | bearer | First page of each non-empty row (`active`, `edu`, `fun`, `shorts` when enabled) and the allowed channels |
@@ -108,15 +110,15 @@ The Android TV app (`android-tv/`) talks to these JSON routes. Video cards carry
 
 Rows reuse the web builders (`build_active_row`, `build_catalog`, `build_shorts_catalog`), so denied videos, word filters and the Shorts setting apply exactly as on the web home page. Search and requests share `run_search` and `submit_request` with the web `/search` and `/request` routes. `/api/stream/{id}`, `/api/subs/{id}/{lang}` and `/api/download-status/{id}` accept the same bearer.
 
-Security: tokens are only ever compared as SHA-256 hashes and are never logged; every route reads data through the token's `ChildStore`, so one child never sees another's videos, requests or watch time. The parent lists and revokes TVs with `/devices` in Telegram. Traffic is plain HTTP like the web app, so the token can be read by anyone on the same network: keep TubeTamer on the home LAN, or put it behind an HTTPS reverse proxy before exposing it.
+Security: tokens are only ever compared as SHA-256 hashes and are never logged; every route reads data through the token's `ChildStore`, so one child never sees another's videos, requests or watch time. The parent lists and revokes devices with `/devices` in Telegram. Traffic is plain HTTP like the web app, so the token can be read by anyone on the same network: keep TubeTamer on the home LAN, or put it behind an HTTPS reverse proxy before exposing it.
 
 ## Channel and catalog cache (`web/cache.py`)
 
 The home page must load quickly, so videos from allowed channels are fetched in the background.
 
 - `channel_cache_loop` waits 5 seconds after start, then refreshes every `channel_cache_ttl` seconds (default 1800).
-- `_refresh_channel_cache_for_profile` fetches the latest videos of each allowed channel, and Shorts when enabled, for that profile.
-- Builders assemble the page rows: `build_catalog`, `build_active_row`, `build_requests_row`, `build_shorts_catalog`. They apply word filters and mark playback progress.
+- `_refresh_channel_cache_for_profile` fetches the latest videos of each allowed channel, and Shorts when enabled, for that profile. An empty result means the extractor failed, so the previous list is kept.
+- Builders assemble the page rows: `build_catalog`, `build_active_row`, `build_shorts_catalog`. They apply word filters and mark playback progress.
 - `invalidate_channel_cache` and `invalidate_catalog_cache` drop cached data when the parent changes channels or video status through the bot hooks.
 - `backfill_titles_for_locale` stores translated titles after a language switch.
 - YouTube player scripts are cached for 24 hours (`_YT_CACHE_TTL`) so the tablet can load them through `/api/yt-*-api.js`.

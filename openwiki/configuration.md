@@ -1,15 +1,18 @@
 ---
 type: "Reference"
 title: "Configuration"
+description: "YAML and BRG_* environment configuration of TubeTamer."
+tags: [configuration, environment, yaml]
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-bbbb757758dc109f3a4477fc
     resource: repo://config.py
   - id: openwiki-source-833e692518af9eeaf8564cc6
     resource: repo://main.py
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # Configuration
@@ -25,6 +28,8 @@ TubeTamer reads its settings from a YAML file or, if there is none, from `BRG_*`
 3. If neither file exists: `Config.from_env()`, which builds the whole config from `BRG_*` variables.
 
 YAML and env-only modes are separate. When a YAML file is loaded, a `BRG_*` variable only has an effect if the YAML refers to it as `${VAR}`. The exceptions are `BRG_BASE_URL` and `BRG_TV_APK`, which `WebConfig.__post_init__` reads whenever `web.base_url` or `web.tv_apk` is empty.
+
+`FORWARDED_ALLOW_IPS` is not a `BRG_*` setting: uvicorn reads it, and both compose files pass it with default `127.0.0.1`. Behind a reverse proxy, set it to the proxy IP or subnet so rate limits see the real client address.
 
 After loading, `load_config` normalizes `app.locale` and `app.time_format` through `i18n`. It logs a warning if `telegram.admin_chat_id` is empty ("bot commands will be unauthorized") or is not numeric. It also checks `watch_limits.timezone` with `ZoneInfo`. An invalid name logs a warning and the timezone is cleared (empty), so the app falls back to UTC.
 

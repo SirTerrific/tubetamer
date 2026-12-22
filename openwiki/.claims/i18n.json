@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:054f7e81393d65713ec5efbbfa9dd6dcabac3438fdd23ff1104407e5f67bc96e",
+  "pageVersion": "sha256:31e9f0acdec3cc0efe4b8f18f1efc0236c832aefb0cc13d0df5cc41e6b3b7bbd",
   "claims": [
     {
       "id": "claim_c33e11daeb5444648222b97fe607aed6",
@@ -47,8 +47,8 @@
       "statement": "POST /api/locale validates against SUPPORTED_LOCALES, stores the choice in the session and starts a background title backfill when no titles exist for the language.",
       "evidence": [
         {
-          "resource": "repo://web/routers/profile.py",
-          "version": "repo-file-v1:sha256:6b3b048acd5ec10fa19f25e9585fd79bbecf500ce744c7496c41640c4a4c33ee"
+          "resource": "repo://web/routers/profile.py#L15-L40",
+          "version": "repo-lines-v1:sha256:5a6582586a9c332d9ddc0ab8c1944595ae0d7a9bb95f89be10433778e91afe16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYTE2ZWEwYzZkMDFmOTI1ZjMwNzU3NDEzYTA5MTZmYzE2Zjg1YmY1YjRlMjViMzk5YTlmY2E2ZTA3MDgyOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ODk4NjBjZDcxYzlhMjk3OWE1YmIxMGJhYzgyODk4MzUwNmUwNzRiY2U3MjdiMmY1MzRjMTk3Nzg3ZTgzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMWE4ODU1YTY2MzFkYTk3MGE0ZTBlYmZhNzc1NmQxMzNlOWRhNmRlNTU5OGFmMzNhMzcwNGVkMzA2YzhmNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmYmNkNzUyMmI1NjYzMzgzMjBkNjVhOWFiZjU3NTM1MjkwMWM4MjEwMTFlY2VmNmRkNDhkMjk5M2ZiZGRjZWMifQ"
         }
       ]
     },
@@ -84,10 +84,10 @@
     },
     {
       "id": "claim_751387685c8849839553501977420a01",
-      "statement": "The Android TV app takes its UI language from the server's locale and maps it with the same rules as normalize_locale, supporting only en, fr and nb and otherwise keeping the device language.",
+      "statement": "The Android apps take their UI language from the server's locale and map it with the same rules as normalize_locale, supporting only en, fr and nb and otherwise keeping the device language.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/ui/Locale.kt#L12-L27",
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/ui/Locale.kt#L12-L27",
           "version": "repo-lines-v1:sha256:fab05537e1538fe33719f7d3b11d4f3e7fb7ca49bc996f15ef6744d2ad230134:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZTJkYjEyMjJhYWE2ZTc0YjEyMWQyZGQ0MmJhZWI0OTI1MGMxMzU3ZjQ2ZmNlOTA1NjgxMDE0YzdkZjM1OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTUwZTJkOGIyMzVmZTQyNTE1OTg4OTVlNzU0ZGRjZjI0MjNiNWM4YTUzYjk0MTBkZDhjNjczOGE4ZTM3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YTFhZjFjMmNlODhhYzJjZDdlNmQ0YWY5NDE3MDRlNDhkMGNjMzBhODUyM2VhZWY1MGZhM2Q2YzhkYTMxYjgifQ"
         },
         {
@@ -98,7 +98,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

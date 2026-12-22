@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:da17f0dd922545687b5cded6b7ef912270e9235d33e8d0487f666799dfb9225b",
+  "pageVersion": "sha256:8152e83bb8661c0aad6a91465c1cb3d4cf2fc265f8150dcfa870ee062ad1d63a",
   "claims": [
     {
       "id": "claim_831689f4aeb8405da05176a57f7225c5",
       "statement": "TubeTamer.setup() opens VideoStore.",
       "evidence": [
         {
-          "resource": "repo://main.py",
-          "version": "repo-file-v1:sha256:1d73de1ff442c3706a522349c0d39b3ad53cb593965cef2b49463197eb40b684"
+          "resource": "repo://main.py#L55-L60",
+          "version": "repo-lines-v1:sha256:95d3e106d6e49cfa8e209096bb5d05d50a84d9b42afb5fdf5deece92743c4e03:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1ZjYwNjY4MWJiY2M1MThkNWFkOWM2NGRiNmIyZGYxYzM3NDBlMDc1MWUwMDlhYTI2ZTg2ZTk5YzE0YzZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZmODFjMjY0YTJmZDk2OTYzZmI1NzQ1NWQ4ZDc0YzVjMGI4ODhjM2UxNjZmMTIyNjM2NWMyYTM5NDZkNGVkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NkYmFhMzQ2MzBhZGVlODU4YzRjZjJhMDM5Y2Q2NWZkNmUyNmNjOTM1NDhhOWQ0NTVmNjlhYmI1YjY2ZWNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRjMzZhOTA1YmY3MjA2NDU3ODA1MTQxYjlhNWUxYmU5YWVkZjIwYzVkMjkxZDVmYTczZTJjZTY5MDU4NmQ2ZiJ9"
         }
       ]
     },
@@ -27,14 +27,14 @@
       "statement": "The session secret comes from the web.session_secret config when set, otherwise it is generated once and persisted in the settings table.",
       "evidence": [
         {
-          "resource": "repo://main.py#L153-L168",
-          "version": "repo-lines-v1:sha256:04b57bb1ec628db8311d2e78fd8ea90b8a6d65f9a0053f64ed3f5e9ef573705f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZDNmYTYxMjRkMTI3MDIxZDZkOThlZjUyZDgyOWQyZDYwZWE2MGZlNTNiMGMxMjlkMzI4YTJmNmI5OTBkY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMzkzZmU2OTNlYmZlNzk2ZjI2ODgyMjZlYTlmOTMzNjdhMWJhNzRiZDI3MTQzNzg2MDUyMzlhZGNkNDY3MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5YzkxNWYwMzBjNjAyM2YyYTI4MTkwMTkxODliNmIxOWVjOTNlYjE1MGFmNDI5ODgzNzAyOWMwNTk1ZWI5ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZWExMWU4Y2QwODExYjkxZGM0OTJmMDI5ZWU4YTc2ZGFkMzM4YjNiZWFkZjI1ODlkYjNjYTQxNTQwZGQ1NTUifQ"
+          "resource": "repo://main.py#L150-L164",
+          "version": "repo-lines-v1:sha256:327bef440a1a7d7b7e1c4577deb87cb4e7d8ca64014bc1bc9068185fe6dfc31e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZjgxN2ZmYmM1MzM1MmM3ZmEzYjY1MDc1MTVmNzg0MGI5Mjg0MmViZTAyMGZiZDNiY2ZjYWU0NDNlYTE2NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MmNhNzA1ZGY3ZTIzOTJlMmRjNTQ0ZWQwMjBiYjVjYzk0NDFjMTJlNjFmMjdlOTFhOTczZjgyZjc2NjM2OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MTk5YTUxNjUxMGIwMWI4N2JjZmUyNjBjZjQxMDBkMjVjMzE1OWRlNjBkOTQzMDFiY2M3ZjNlYzYzOGVmNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2OTkyNzlkNjgyODA2ODFkZWRjNWEzZGJjZjU4MjkyMzM2ODQwYzE5Y2E2OTFjYTA5NWQzZTFlYTIyNmU5M2UifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

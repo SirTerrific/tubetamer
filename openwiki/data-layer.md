@@ -3,8 +3,8 @@ type: "Reference"
 title: "Data layer"
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-9d466315e1f0ff671c570f26
     resource: repo://bot/telegram_bot.py

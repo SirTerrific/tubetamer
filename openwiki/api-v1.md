@@ -1,31 +1,31 @@
 ---
 type: system
 title: API v1 for native clients
-description: The /api/v1 JSON API in web/routers/api_v1.py that serves the Android TV app. Covers login and bearer tokens, home and catalog paging, search and requests, the play gate, and heartbeats.
+description: The /api/v1 JSON API in web/routers/api_v1.py that serves the Android apps. Covers login and bearer tokens, home and catalog paging, search and requests, the play gate, and heartbeats.
 tags: [api, api-v1, auth, playback, android-tv, fastapi]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-cba3bac573272f68888275f9
     resource: repo://web/routers/api_v1.py
-generated: { by: "claude-code", at: "2026-10-27T17:59:33.551Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # API v1 for native clients
 
-`web/routers/api_v1.py` exposes a JSON API under `/api/v1` for native clients, mainly the [Android TV app](android-tv.md). Browser routes and cookie sessions are unchanged. The API reuses the same helpers as the [web app](web-app.md): the catalog builders in `web/cache.py`, `run_search` and `submit_request` from the search router, and `process_heartbeat` from the watch router. Web and TV therefore apply the same rules.
+`web/routers/api_v1.py` exposes a JSON API under `/api/v1` for native clients, mainly the [Android apps](android-tv.md). Browser routes and cookie sessions are unchanged. The API reuses the same helpers as the [web app](web-app.md): the catalog builders in `web/cache.py`, `run_search` and `submit_request` from the search router, and `process_heartbeat` from the watch router. Web and apps therefore apply the same rules.
 
 ## Authentication
 
 - `GET /info` and `GET /profiles` need no token. `/info` reports app version, `api_version`, whether local playback is on, and the server locale, which the client uses as a connection test. `/profiles` lists profiles with `has_pin` and never sends a PIN.
-- `POST /auth/login` takes `profile_id`, `pin` and `device_name`. It is limited to 5 per hour. A profile with a PIN needs a matching one, compared with `hmac.compare_digest`. Success creates a device token through `create_device_token` and returns it with its expiry and the public profile.
+- `POST /auth/login` takes `profile_id`, `pin` and `device_name`. It is limited to 5 per minute and 20 per hour. A profile with a PIN needs a matching one, compared with `hmac.compare_digest`. Success creates a device token through `create_device_token` and returns it with its expiry and the public profile.
 - Every other call sends `Authorization: Bearer <token>`. `PinAuthMiddleware` resolves the token to a profile and sets `request.state.device_token`. `POST /auth/logout` revokes the token used for the call.
 - `GET /me` lets a client check its token.
 
 ## Catalog
 
-`GET /home` returns the first page of each non-empty row in a fixed order (`active`, `edu`, `fun`, `shorts`), plus the channel list sorted by name. `shorts` appears only when enabled for the profile. `GET /catalog` pages one row, or one channel with `row=all&channel=<id>`, with `offset` and `limit` (at most 100). Video cards expose only the fields the TV needs, and thumbnails point at `/thumb/<id>`, which requires authentication.
+`GET /home` returns the first page of each non-empty row in a fixed order (`active`, `edu`, `fun`, `shorts`), plus the channel list sorted by name. `shorts` appears only when enabled for the profile. `GET /catalog` pages one row, or one channel with `row=all&channel=<id>`, with `offset` and `limit` (at most 100). Video cards expose only the fields the apps need, and thumbnails point at `/thumb/<id>`, which requires authentication.
 
 ## Search and requests
 

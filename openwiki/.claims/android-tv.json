@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0f81a10c1db8d0585839d27850e9e98a470022ecf081c88684752b1c3bdd5440",
+  "pageVersion": "sha256:7f0d8bc34db81c9796ea1af458f9ea5678272647a79d14df1f65ad0a45b6ba65",
   "claims": [
     {
       "id": "claim_5a0e90411bf84a27a2790021239a0cd4",
-      "statement": "The Android TV app stores its bearer token encrypted with an AES-256-GCM key held in the Android Keystore, and decryption returns null if the data is damaged or the key is gone.",
+      "statement": "The Android apps store the bearer token encrypted with an AES-256-GCM key held in the Android Keystore, and decryption returns null if the data is damaged or the key is gone.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/data/TokenCipher.kt#L16-L45",
-          "version": "repo-lines-v1:sha256:6fe97132f72f0776774b52577f001921445d9812b579c6095cd264e81388a71c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZTliMmMwOGYzMTBiMzc3YjlhMDY0N2I5MTUwZmRlYjI1ZDIwODRhZTg2MWEyZGRlNGQ0NzMwZjViMjVlNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlNjQyODYwZjFmNTMyN2FjMDg2Zjc1ZDYxNzljMTBlNWM0YjYxNjBiZmI2MzE4ZGNkMDIyMWI3NzE2MDhkYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxODZiZjVjZWQ2MjU2MzI3MWExZmU2ZjAxZjdmMzFmZDJiZjZkOTkzMWRiOWVlY2I2MDc4NTE0M2QyNzRmMWIifQ"
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/data/TokenCipher.kt#L12-L45",
+          "version": "repo-lines-v1:sha256:901a315bbe09053900b7d9049f0ec19155dcbaa3ad8e8f6e243154721ecd9904:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MTdhNjY0MzliODdhMmRhZjU1ZTZjM2E0Yjk2OWM0MTdiYzcxMGU0Y2NmNTg5M2ZkYzE4YjY1NjlhYzFmY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxODZiZjVjZWQ2MjU2MzI3MWExZmU2ZjAxZjdmMzFmZDJiZjZkOTkzMWRiOWVlY2I2MDc4NTE0M2QyNzRmMWIifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "Changing the server URL in SessionStore removes the stored token and profile, since a token from another server is invalid.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/data/SessionStore.kt#L39-L48",
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/data/SessionStore.kt#L39-L48",
           "version": "repo-lines-v1:sha256:cc79fdd56a20dd89ac0c636703c066286b29bc140c94b9775c2cba722e36f07e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OTJhOWQ4ZGU1Mzc3MDY4MjBkY2I2NTkyNDAxZTgyYjc3ZTM4OTQyYTY0ODI1ODYyZjY4NzNjMjg5YzMzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YTQxZTRlM2JkYTAwZmY5MzgzN2M2NGUyMTk3MmUxZWVlODI4NzJjYTRlYTliYWMxYTA3NzllZjNiZWE3MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODc1MmRjYTEwMmY0YTQ1ODBiZWE3OGFmZjI0YjlkNmUwZDM2OTJiMDRhOWNmZTc3ZTEzMTljNzFmZWY5NzYifQ"
         }
       ]
@@ -27,8 +27,8 @@
       "statement": "The image loader attaches the bearer header only to requests whose host and port match the signed-in server.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/AppContainer.kt#L37-L46",
-          "version": "repo-lines-v1:sha256:8eae115c71155a21d797e6d935cc487a09d0bc4c1cb31f1b55be96add2a24ede:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTQ4MmY5NDA0NDA1YmQ1N2RhMzRjOGEzMTA4YjY4NTQwY2Y0YjAwOThmYzcxMzRkNTIzMjY5NzRlZTEwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0M2RiYjc0YzFmMjA5ZTE3YjliNmExMzBkMzRhYTA1YmU2Y2Y4MmY2ODdkMzQzN2RhMjhhMDVmN2EwZjZiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNjA3ZWI4NGRhNDgzMDQ3YzY0OGUxZDI3YTJiY2ViYzJlYmI4YTk3OTNhMTI5ZTA1YzE0ZWNmMGYyYzhjNGIifQ"
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/AppContainer.kt#L37-L63",
+          "version": "repo-lines-v1:sha256:8ab99b33200474ae8ed1c3d87b93fc5f26ac5314797d9d6a3d431c347d580388:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTQ4MmY5NDA0NDA1YmQ1N2RhMzRjOGEzMTA4YjY4NTQwY2Y0YjAwOThmYzcxMzRkNTIzMjY5NzRlZTEwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDcxODg2ZTU1ZGE2YmNkYzExOGExNDk5MmZiODIzMjhkZTg5NjYwYjI1MDEyZTUyMTY0NTAyYWE2MjA2YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0M2RiYjc0YzFmMjA5ZTE3YjliNmExMzBkMzRhYTA1YmU2Y2Y4MmY2ODdkMzQzN2RhMjhhMDVmN2EwZjZiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNDdjNTNiMzRiNmYzMjYzNWMwM2ZjM2NhMjM2OTQ2NmQ1ZmZiZmIxOWJlMzVkYTllOWQ0ZDQxNDYxZmViMWMifQ"
         }
       ]
     },
@@ -37,11 +37,7 @@
       "statement": "TubeTamerApi returns some non-2xx responses as Ok results when they carry a meaningful body: play accepts 403, 404 and 409, heartbeat accepts 403.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/api/TubeTamerApi.kt#L119-L141",
-          "version": "repo-lines-v1:sha256:8de7b0d82baabf6f8f154e14052606f4e50c62909ae8aed5f6e3ae9ad90fad4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNDhkOTUyNzc0M2RlZjAwYzIzODUzYjU0YTQxNzc1MzI4MDUxMGUyNzAwMGM1ZTM0NTk2YjRlNWQwZWM1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0YTlkZjY0ZmZhNzU5ZDVmYjZkNDdkNmYwNGQ3YTc0MmZmOGZjYTlmYTRjYmJkNzA2ZmU5NmFhYzVjNmQ3MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNTBjMzdkYjRjZWE3NmY5OGFhMDQ4ZDMxZWVmNDgyM2I1NDdmMjU4NGVhOTE2MmQzOWYwNWRkNGMwYzAyMWQifQ"
-        },
-        {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/api/TubeTamerApi.kt#L75-L94",
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/api/TubeTamerApi.kt#L81-L100",
           "version": "repo-lines-v1:sha256:e648fa2807dfce3346ab1ba621323128b1271c7d5b6956f3656b22959d9e7dca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNmNkZTNlMTAxZWJiOGU0NDhlOTIxYjFhNjg1ZjYxYjBhMDYyZWY1MTQxNjVlOGI1NDY1ODY0YjYxMGE0MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjJiYmMyYzA2YTY4NjdmMzFiZGRkN2RkM2NiODRhNjUyMjU0M2I5MDM1YjllNjZlNzM1MDUxMGUwODA5YTcifQ"
         }
       ]
@@ -51,8 +47,12 @@
       "statement": "PlayerViewModel polls download status every 3 seconds while the server downloads a video, and stops waiting after four consecutive not_found answers.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/ui/PlayerViewModel.kt#L108-L134",
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/ui/PlayerViewModel.kt#L108-L134",
           "version": "repo-lines-v1:sha256:414555945bf322e79c3cbef0cb4273dd60952a69b1f912c0f7d725658df99d00:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYzEzZmMzY2Y1NGY1MjUwYWRhNDY4NmZiNmRhOGEyNzUzMGYxODM3NWYzMDBlMmY3NGEzZDQyMGM3ZWM5YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0OGZlZjQwMDY1OGZhYThkMjEyOTEzOTE3YjBjZDUyYTE3Y2UwNmYxZWNiMjQ2NjVhODczMGFkYzQ5OGRkNWIifQ"
+        },
+        {
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/ui/PlayerViewModel.kt#L215-L220",
+          "version": "repo-lines-v1:sha256:c03168326d4aac1c0f892611b188ef2acbcd95365407d171929debde6ccb7f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5ZmJkNWM1NTY2MTJlOGVlYTE0YjI3NTE3NjJhYmI5ZDE5MDg0OGMxZmVkYWU5ZmRiYjk1ZGQ1YzA5NGQ3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQ0NWJhMjZlMzA0ODRhZWMxYWRhMmE5NDk4N2Q4NzkwZTk1ODc5ZGNhOTEzNTA3MmQ5OWEyNGY1N2NlZTQ1OSJ9"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "statement": "The player reports watch time every 30 seconds of actual playback; on 409 it keeps the seconds and reopens the video, and on 429, 5xx or network errors it carries the seconds to the next report.",
       "evidence": [
         {
-          "resource": "repo://android-tv/app/src/main/java/com/sirterrific/tubetamer/ui/PlayerViewModel.kt#L136-L183",
+          "resource": "repo://android-tv/core/src/main/java/com/sirterrific/tubetamer/ui/PlayerViewModel.kt#L136-L183",
           "version": "repo-lines-v1:sha256:f084ae8d402220984aa570269e0889eed89297c0f84baf13456bc630c02a7fe8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDdjYjljODJkMzgxZTk3Y2E5NDc2MGJiYjU5ZDU2NTQ3Y2E1NmU3NzgyYmE3MjVjNGI2ZjVjNGQzZDBiZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZGEyODg2YzQwNTllZTU2MTdjY2NiMWZlY2ZiZWZiY2E5YzViMjI3OWVlODQyZmY3YWZjOWYxOGI3NzdmOWUifQ"
         }
       ]
@@ -75,10 +75,28 @@
           "version": "repo-lines-v1:sha256:865e3bc6f208871d70c64e2b3baeec0ac9f13805c379316122db78889fef0afa:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYzBiYjA0ODBjMmE4NjQ4Mjk3ODcxODIwNjdlNGI0NzZmOWY1MjI3YzVkOTFhZjY2OGYwNDhmNTFjZDk4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmY2YxYTlhNjRlNzdmMjIwN2JiYmZmMGU4ZDZmZjc0MGRjODIyNzA2ZDE2Y2E5MDg5OTM2MmVmMTI5YTIxNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b209feb3f5924fbfbd69cb06cf768e20",
+      "statement": "The Android build has three modules (:core, :app for TV, :mobile for phones and tablets), and both apps depend on :core.",
+      "evidence": [
+        {
+          "resource": "repo://android-tv/app/build.gradle.kts#L62-L66",
+          "version": "repo-lines-v1:sha256:b3e41c1434e197d316dd68b1c2fcefc1ad7e8fd22383e89a9ae155231573987d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y2ZjMzZGRkOGY1ZTI3MmVjZmRmZjVmNjU4Y2I4ZTE4NTdjYjM1YzczYjQxMGFlOWMwY2UxMmJiM2FmYjhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3YTE2YTQ5ZDMyOTliOGY0YzhiMjQzZWE4Y2U3YjlkYmVjY2M5Y2UxYWVmZGZhYmJlMDQzYmQ1N2Q1MDU5NCJ9"
+        },
+        {
+          "resource": "repo://android-tv/mobile/build.gradle.kts#L60-L65",
+          "version": "repo-lines-v1:sha256:c6e9a7b7b3c3c3082e9e983a35b5de0a392c7114577b496af04b659a4bdf1694:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y2ZjMzZGRkOGY1ZTI3MmVjZmRmZjVmNjU4Y2I4ZTE4NTdjYjM1YzczYjQxMGFlOWMwY2UxMmJiM2FmYjhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWI2MDc1MjY1YTQ4MTNhZmNhMmIyY2E3Y2JiNjY5NTM1NTdjNThiZmRhODQ3NDEyNmQwOTQ2MmJlNmNiY2M3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3YTE2YTQ5ZDMyOTliOGY0YzhiMjQzZWE4Y2U3YjlkYmVjY2M5Y2UxYWVmZGZhYmJlMDQzYmQ1N2Q1MDU5NCJ9"
+        },
+        {
+          "resource": "repo://android-tv/settings.gradle.kts#L18-L18",
+          "version": "repo-lines-v1:sha256:c40aa9917f20ec316560d8b9256073216c404e1cdff72fef10d425f2e8dd794d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQwYWE5OTE3ZjIwZWMzMTY1NjBkOGI5MjU2MDczMjE2YzQwNGUxY2RmZjcyZmVmMTBkNDI1ZjJlOGRkNzk0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQwYWE5OTE3ZjIwZWMzMTY1NjBkOGI5MjU2MDczMjE2YzQwNGUxY2RmZjcyZmVmMTBkNDI1ZjJlOGRkNzk0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg3ZmQzMWRjY2YyMmU3Y2JkZGUyOWJiNjU3MzhlNDI5ODAyZGI4ODNkZTc4Mzg2ZjE4NWFiNTQwOTMzZTFhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

@@ -1,16 +1,18 @@
 ---
 type: "Reference"
 title: "Architecture and startup"
+description: "How main.py wires the web app, Telegram bot, downloader and database, and how a request flows from kid to parent."
+tags: [architecture, startup, main, fastapi]
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-833e692518af9eeaf8564cc6
     resource: repo://main.py
   - id: openwiki-source-1630f0300428cfb7dff847c2
     resource: repo://web/shared.py
-generated: { by: "claude-code", at: "2026-10-27T17:59:33.551Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # Architecture and startup
@@ -72,7 +74,7 @@ Callbacks set in `setup()` connect the web app and the bot:
 
 ## FastAPI app (`web/app.py`)
 
-`web/app.py` creates the `FastAPI` instance with a `lifespan` context manager. On startup it launches `channel_cache_loop(app.state)` as a background task. The module also mounts `/static`, registers the Jinja2 filters, and includes the routers: auth, profile, ytproxy, catalog, pages, pwa, search, watch, stream and `api_v1`. The last one serves native clients such as the [Android TV app](android-tv.md); see [API v1](api-v1.md).
+`web/app.py` creates the `FastAPI` instance with a `lifespan` context manager. On startup it launches `channel_cache_loop(app.state)` as a background task. The module also mounts `/static`, registers the Jinja2 filters, and includes the routers: auth, profile, ytproxy, catalog, pages, pwa, search, watch, stream and `api_v1`. The last one serves native clients such as the [Android apps](android-tv.md); see [API v1](api-v1.md).
 
 `RateLimitExceeded` (slowapi) is turned into an HTTP 429 with `Retry-After: 5`. Paths under `/api/` get a JSON body, other paths get a short localized HTML page.
 
@@ -90,6 +92,6 @@ Callbacks set in `setup()` connect the web app and the bot:
 
 ## Time utilities (`utils.py`)
 
-These helpers handle timezones and schedules for watch limits: `get_weekday`, `get_today_str`, `get_day_utc_bounds`, `parse_time_input`, `format_time_12h`, `is_within_schedule`, `get_bonus_minutes` and `resolve_setting`. `resolve_setting` looks for a per-day override of a setting before falling back to the base key.
+`spawn(coro)` starts a fire-and-forget task and keeps a reference to it until it finishes, because asyncio only holds weak references to tasks. The other helpers handle timezones and schedules for watch limits: `get_weekday`, `get_today_str`, `get_day_utc_bounds`, `parse_time_input`, `format_time_12h`, `is_within_schedule`, `get_bonus_minutes` and `resolve_setting`. `resolve_setting` looks for a per-day override of a setting before falling back to the base key.
 
-Related: [Web app](web-app.md) · [API v1](api-v1.md) · [Android TV client](android-tv.md) · [Telegram bot](telegram-bot.md) · [Data layer](data-layer.md) · [Quickstart](quickstart.md)
+Related: [Web app](web-app.md) · [API v1](api-v1.md) · [Android clients](android-tv.md) · [Telegram bot](telegram-bot.md) · [Data layer](data-layer.md) · [Quickstart](quickstart.md)

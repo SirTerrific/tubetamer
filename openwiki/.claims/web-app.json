@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:22af8e52ac9268242bf669d69d5a0ea8f2a39810efe159dd9b397ed33aa59c8a",
+  "pageVersion": "sha256:db6b36b175d4da14461a2e98472f776d36a7f903b9f5ec401928110403f68367",
   "claims": [
     {
       "id": "claim_03bf8c79bde0457e812a4b58c41eaf92",
@@ -37,8 +37,8 @@
       "statement": "SessionMiddleware is configured with 86400 max_age and same_site strict.",
       "evidence": [
         {
-          "resource": "repo://main.py",
-          "version": "repo-file-v1:sha256:1d73de1ff442c3706a522349c0d39b3ad53cb593965cef2b49463197eb40b684"
+          "resource": "repo://main.py#L159-L165",
+          "version": "repo-lines-v1:sha256:d7f04ff4dac174e3e5adc786062814b2a85099def24e683e626d7936ea4f1c8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0MWI1MzY4MTA3ZTMzNDY2ZDczYmEwZTIxZjVjOTAwMWQ2OGY1NjQ2N2IxZWI0NDdmMjczMmRlMzc3ODlkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM0MmQ4MzdkMzRkMTk0OGU0NDk5MjE3OWQ3M2M2MzdhMjRmNjQ3YTM5YTEwZDAwMTdkNDZiZmVlMmE4ZmVlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBlOTZiNDA1M2E4MjQ4ZjA4NTM2NjY4OTkxYzVjZmEwMDc2MzIxMzQ2NTJiMjEwMmI0Zjk5Mzk2MzkyMTAzOCJ9"
         }
       ]
     },
@@ -74,11 +74,15 @@
     },
     {
       "id": "claim_a02eeb6b70644070bd2be35f9a4b999f",
-      "statement": "The thumbnail proxy caches ytimg thumbnails on disk, with a negative .404 cache and a one-week immutable cache header.",
+      "statement": "The thumbnail proxy caches ytimg thumbnails on disk with a negative .404 cache and a one-week immutable cache header, and cached files older than 30 days are pruned.",
       "evidence": [
         {
-          "resource": "repo://web/routers/ytproxy.py",
-          "version": "repo-file-v1:sha256:00ccb367e5826b3bb59a6368dee227cfd671ea66709194131f2f4e99a8c78a34"
+          "resource": "repo://main.py#L214-L227",
+          "version": "repo-lines-v1:sha256:4365a5b5d3289c92a3706cc9f68b7534d05e7266088ddb57cc01b1b067fc2c1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZTY3MDlmYThmYzVhNjA1YmU2NjZkN2RjMTdiNzQ5NmNlOWZmNjk4NDc4ZmEzMjRiNWU5YmE3NzliZWRkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGNkZTY1ZTY3ZmM1YjFmNDIwZDQzNjMwOTI2M2I3NWQxZTg4NmY4YjZmZTM3MDA4ZjBkYjQ3MzE4YmVjMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmOGNhZWVlNTIxNTdmOTFmYzIwNjlkMDliNDNjNGNkNWJjOGYxNzU5OWQ2ZDE0YmQ0NDgxNmQxNzliZjBhYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MDViMWY0NTJkMDg4MTY2NGM3YzExNzFmYWUyMGY0OGE1NjdhMTU1NWFkMzE2NzM0NTIwOWEzY2I3ZDdlY2UifQ"
+        },
+        {
+          "resource": "repo://web/routers/ytproxy.py#L59-L126",
+          "version": "repo-lines-v1:sha256:a8255fb9f0ae5053a0dcd821a806161229faf5c4fb9e88e77f85dcae932b0cc6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOTQxZmM2MzA3ZTdlNTYwMTg3ODNlZGM4N2E0ZDNjMTYxYTdiZDg4ODY1NzA5ZGM5OWJiNjdkMTg2YTNiNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NzRhZTVlZTUwNjg5ZmExOGEwYTJhMzhmY2ZiNDQ2OTZhNDM5ZTQyNWQ4ZTdhMmI3ZDk5MjhjMGVjOTgxNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMmMwNjU1MjVmZDYzYWI5ZDdjMmViYWFlZTJiZDBlZDc3NTFhNmZmY2IzOWQyNDgxZmMxMTE4NWQ1NzFiYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMifQ"
         }
       ]
     },
@@ -87,8 +91,8 @@
       "statement": "channel_cache_loop starts after 5 seconds and refreshes every channel_cache_ttl seconds.",
       "evidence": [
         {
-          "resource": "repo://web/cache.py",
-          "version": "repo-file-v1:sha256:a74e3d8e5de80bc7dfb7ef2826fe138e711bf9438f25091adc5f8c65e6ec9797"
+          "resource": "repo://web/cache.py#L285-L295",
+          "version": "repo-lines-v1:sha256:b047c9cca7783228ceabc9914a482b78998d7ad88b33f3bbd80e5188ece47209:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNzY2MDI5MmU1YWQ0Zjc4MTllODRjODBlNWE0ZjIwMzMxNDhkMGQ0NGY2OGI0NDcwOWRmMTE3Mzg3NTk3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYmU1MDEyZWY1NmVjNzgwZjA5YmE4YjljYTY4Mjc2ZjAzNDI0MmI2OGNlNDJkY2JmZTFmNDdhN2Y3NjViZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NzhhYjgxNGU2ZTU2ZjJkNmI0NDZiZjdiNzhhMWVkMjExY2Y5MmM5ZDcyZjVmODVjNzJiNjRmM2U5MzUxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZTQ3MjhkNmY0NmI2MWRlZDdkYjQ3ZmVlOWNkYTAxMzJiZjlkMDIzNDE2YWQ0OGNhYWU2YzRlOTA1ZTFhMTkifQ"
         }
       ]
     },
@@ -128,7 +132,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

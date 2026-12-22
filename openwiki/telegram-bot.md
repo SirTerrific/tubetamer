@@ -3,9 +3,11 @@ type: "Reference"
 title: "Telegram bot"
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
+  - id: openwiki-source-44d2afdeab39f41584e80c74
+    resource: repo://bot/approval.py
   - id: openwiki-source-7c6dc494cb6385d5178881b7
     resource: repo://bot/callback_router.py
   - id: openwiki-source-1b6e092b158d045dc481b4a4
@@ -16,7 +18,7 @@ sources:
     resource: repo://bot/timelimits.py
   - id: openwiki-source-a8add76ad8aadcefc4545221
     resource: repo://docs/telegram-commands.md
-generated: { by: "claude-code", at: "2026-10-27T17:59:33.551Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # Telegram bot
@@ -78,7 +80,7 @@ Child-scoped commands go through `_with_child_context`. With one profile the com
 2. The message shows the title, a link to the channel and to the video (Shorts use the `/shorts/` URL), the duration, the child's name when there are several profiles, and a note when another child already has the video approved.
 3. Buttons: **Approve (Edu)** and **Approve (Fun)** to tag the budget category, **Deny**, **Allow Ch (Edu/Fun)** to allowlist the whole channel and approve, and **Block Channel**.
 4. After approval, the buttons become **Revoke** and a category toggle.
-5. The bot calls the registered hooks (`on_video_approve`, `on_video_revoke`, `on_video_change`, `on_channel_change`) so the web app can start a download or clear its caches.
+5. The bot calls the registered hooks (`on_video_approve`, `on_video_revoke`, `on_video_change`, `on_channel_change`) so the web app can start a download or clear its caches. The downloaded file is deleted on Deny and Revoke, and on Block Channel only when the video was still pending: blocking the channel from an approved video keeps its file. Each video action is logged with the Telegram user id.
 
 ## Channels
 

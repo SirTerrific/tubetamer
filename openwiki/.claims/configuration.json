@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cbb1f9e81f38005e9899320e358294b985bdbd00d5ca1addaf96fa86dc73d7e1",
+  "pageVersion": "sha256:49d46980084d894563df714bcf79d6bdb787e3a946696c1f94430395f5917bef",
   "claims": [
     {
       "id": "claim_a25367134e6a473db1c535692029b8f6",
@@ -57,8 +57,8 @@
       "statement": "main.py applies --log-level/-v overrides before calling load_config.",
       "evidence": [
         {
-          "resource": "repo://main.py",
-          "version": "repo-file-v1:sha256:1d73de1ff442c3706a522349c0d39b3ad53cb593965cef2b49463197eb40b684"
+          "resource": "repo://main.py#L303-L317",
+          "version": "repo-lines-v1:sha256:79e718dcccf6bb99e7b1f52b8d302187b9ff6ed7304249730cf653e5a9c63cc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MzcxZDhiMGU2OWQ2ZGZhMWYwODcxMzhjM2MyNDFkMmVlMGY0NjlkY2Y1NGFiODY5MmQyMGRkNWRjYzY1YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNTM1MDU5Mjc1ZWRjNDg0YjI1ZTJlOGUwMmQ4OTIzNmQ3YzI5NzE0MmEzOTRhNzRlYmQ4Y2JhNjcwZTZkYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MjM2NmI3MTE2NjAwNDU5NDM4MzcyY2FmZTFlOTUwOTA1YjYwOGJjYTY0NGY4ZjE3MTk2MDhlMTE4ODMxYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMmY1MjMwMjIwYTE5YzBkMGU1MGY0YzIzNGRhYzZhMjc0YTdjMDhhOGY5NzVjZjgzZmRhN2ZiYjFlYzkyZWIifQ"
         }
       ]
     },
@@ -74,7 +74,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0a4e6373c489e9a9541da494ec3109630bfaa166c8c39d69913f6a95ef6766ae",
+  "pageVersion": "sha256:ec1d6ce32063d2791a20f4627989463cc08f6b9fe056bcf835e6919bbe9fad83",
   "claims": [
     {
       "id": "claim_8dcf6c049efb4221a37b6f098fd58ba0",
@@ -57,18 +57,18 @@
       "statement": "VideoDownloader.enqueue dedups on an in-memory active set, queues (video_id, profile_id), and workers run _download under a semaphore.",
       "evidence": [
         {
-          "resource": "repo://video_downloader.py#L191-L220",
+          "resource": "repo://video_downloader.py#L185-L214",
           "version": "repo-lines-v1:sha256:f003705883b55ee291db5f1863bc10b486f9c67ca8c7e2c7b6eb62ae18e60309:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDE2NWM3MTdhMjEzMGViMjU4MjczZjVlYjBkM2NiMmUwMWJkYjUzMGJlYzg5MWZkNDU3YWM1NzIzM2ZmZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZTJmOTNjNTI3YzBkOGVkYTgzNmFjY2UwN2UxMWYzMmMyMjIzYjgwNzQ0YTEwODc0NjI5N2EzYjE3YzA5Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZWM3OWM2YzgzN2IyNmZkMjZiZmNkNTZhMjhlYjA0MzIzZDQ4YmRmNmE3NDYzNWRiYjllMTJjMWY3MzRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGU3NDZlMjQxMzE2MjE5MzBkNjk3MDljZDhiNmM1OWMyNGY4N2JmNGMwYzJiNzU1YmI2MDI1ZGQ0MTQ1M2UifQ"
         }
       ]
     },
     {
       "id": "claim_7f844232841e4d99a215296b88a8f13c",
-      "statement": "_download fails when storage is full, downloads video in phase 1 with quality formats and subtitles best-effort in phase 2, then marks ready.",
+      "statement": "_run_download fails when storage is full, downloads video in phase 1 with quality formats and subtitles best-effort in phase 2, then marks ready unless the video was revoked meanwhile, in which case the file is deleted.",
       "evidence": [
         {
-          "resource": "repo://video_downloader.py",
-          "version": "repo-file-v1:sha256:38cd63cb79de035adb1a23084f199014a17f33d385c6d7498b33af6a2217f735"
+          "resource": "repo://video_downloader.py#L231-L329",
+          "version": "repo-lines-v1:sha256:449901e81ba07710463d3df2b980318bf79091a5668dc83bbe446cd09b9339fd:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODMyZDg1NGQzYTYxYmRlYjRiOWJkZTliOTQyNzAxNDhiMTAyMDcyZjIyZjA2YTA0NTdkYjJhYTY2ZjE4YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZmEwN2UzYTAwNjQ3M2FkMTVjOWUyYTQzYjNhOGIxNWY1ZjMzZmYxNGQxYmY1Nzk1MTYxNjQzZDMzNjY5MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NTZkZjNhMTAzZjM3MjJjNmNlY2EwN2E3ZjQyM2JjNDEwNzhhN2RhZjQwNjY1ODY3MmQ5MzY3OGU2NGNkNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZDhmZmQ3MTQxMzZiNWI3OGNjMThmMzIzZjg3MmZmMTcwMDVmMDFmYWEwOTNjMDE3YzNmYjQ3OTE2YjM0ZjYifQ"
         }
       ]
     },
@@ -77,8 +77,8 @@
       "statement": "Daily cleanup removes mp4 files older than retention_days; storage cleanup removes non-approved files then oldest files until under 80% of the limit.",
       "evidence": [
         {
-          "resource": "repo://video_downloader.py",
-          "version": "repo-file-v1:sha256:38cd63cb79de035adb1a23084f199014a17f33d385c6d7498b33af6a2217f735"
+          "resource": "repo://video_downloader.py#L421-L467",
+          "version": "repo-lines-v1:sha256:d4f599f4a57b5d0323076d11b0296bbcaef5f31169de63e8bfe86736fd53d772:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTIyZWU3Yzk1MDViMzIyYzYzNjZiNDg1OTc5MDM0MGVkZDQwYzE5NThiZDZiOGI5MjFkMjYzODEzNjJkNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMjg5ODA3NzViOWZlZWZiZDgxZGU5MjUzZmE5OWQwZjNlN2I5MWM5M2I2ZGRhNGU5MjkxNzY0N2Q0YTcyYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1OWMzYjRkOWIxNDY0OTQ0YWNiYTJiZjlhY2VhNWU0MzhhYWRhNDcwOTgyZTIzOWJhMTI3NDJlMGY5ZjJiNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZWIxMTRlZWI2YWE3OGFiNzViYWM3YzUwMDc0YTlmYWYwMjRjNWM1ZTEzZTEyNTlhYWI3ZjRkNDYzOWIzNTMifQ"
         }
       ]
     },
@@ -87,7 +87,7 @@
       "statement": "A downloading row left over from a restart is queued again, and retry_failed re-queues both failed and downloading rows at startup.",
       "evidence": [
         {
-          "resource": "repo://video_downloader.py#L201-L206",
+          "resource": "repo://video_downloader.py#L195-L200",
           "version": "repo-lines-v1:sha256:593fe287ad8d68bbfdce1ff319e5ed274d36ac46e1872cc60957648c23e210b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVhOGQ1Yzk1NzI2M2FiZjQ5NGFiZmY1NmZjY2I2OTM0YmU4MzE3NzkyYmJhMDM1OGFmNWUxYTgyNDUyMjliZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU1YzRkY2Y2MWZlMDg3MmExNDBkZDdkNTlkY2NlNzJlNmVmNjE0YzRhOTMyYTI4ZDhlNzI0NjA5ZWVhOTIzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIzNjIyNjc0ZDg3OTQxNWMzYWVlYWNlNDRkZjAyZjk4ZTFhYjQwNzBmMWIyZDBiMmRhNzVjNzNiOGY2Njg2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk4ZjgxN2FjNDU2ZGFiNjE0ZGJiMDYyNzljODc0ZmE2YzU5MWI5YjgyMzgwNzdhY2I5Y2NlODMyOTY5MWMwYiJ9"
         },
         {
@@ -101,18 +101,18 @@
       "statement": "_download guarantees the video leaves the active set and marks the row failed on unexpected errors, and downloads run in a dedicated thread pool separate from the default one.",
       "evidence": [
         {
-          "resource": "repo://video_downloader.py#L161-L165",
+          "resource": "repo://video_downloader.py#L155-L159",
           "version": "repo-lines-v1:sha256:10279cd3e196582c9529f487c55df9adec1e359817650666702e0db124f669e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVjYTU2NjkwMTVjYjYzNDViYzk1M2MyNWVkMjRlOGIwZDBmMzAxOWQxOWZlMzZiYWE3ZTAwYTYzN2JjNjhjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIzMWM0YjJmOGUxMzY2MDYxM2RhZGEzOTAxMjM1NDhiZDZmYjFhNTY0OTZhMjZlMjQzODQ3NTEzNjIzNWRiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ5NjczYjNhMmFkNjc3OGYyMzc3ODA2OTIxZDQwNDI3ZTFhMjcwNDJiYjNiMmMyMjBlNmQ1Y2UxYTExODM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ3YjdmNmU0NjJkYTI4OGRiMjYxMjA5YzBkNjRlMTE2ZDdjNTRmM2YwMTNlYWU4ODIyNDczZGJkNDM4N2UyMyJ9"
         },
         {
-          "resource": "repo://video_downloader.py#L224-L235",
+          "resource": "repo://video_downloader.py#L218-L229",
           "version": "repo-lines-v1:sha256:0c489078e671c32914932b32bed89868f605bf49a92eb53dab2918a3dbdfb5ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZmM2YWEyMzc0MTVjYjk5OGIyZDQyZjFiOTcxOTEwN2I5OGRkZTBmNjQ3YzY5ZGE5YjQ4YjkzNTA0MmMyMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTJiMzhkNmE5NGI2N2VhNmZhNmM4NjUyYTdhZmIxYzRhZGRjNTgyYTk3ZmRkOWYxODRkYzA3ZTM4ODU1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMGU3NDZlMjQxMzE2MjE5MzBkNjk3MDljZDhiNmM1OWMyNGY4N2JmNGMwYzJiNzU1YmI2MDI1ZGQ0MTQ1M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMDM5MmI1MmJjNDRjN2M4NzJlMTIwYjcyZDA2YzkxMGViMmExODk4Y2ZmNWU3ZDk2Y2E2OTIxZDE3ZGQ4OGUifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

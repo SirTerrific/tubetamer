@@ -3,14 +3,14 @@ type: "Reference"
 title: "YouTube extraction and downloads"
 openwiki_generated: true
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:59:33.551Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T18:23:13.541Z
 sources:
   - id: openwiki-source-c0a9a745cfcf83e7a01a16d6
     resource: repo://video_downloader.py
   - id: openwiki-source-e2365cc1d855cd3a6232a1b2
     resource: repo://youtube/extractor.py
-generated: { by: "claude-code", at: "2026-10-27T17:59:33.551Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:23:13.541Z" }
 ---
 
 # YouTube extraction and downloads
@@ -63,7 +63,7 @@ A video is a Short when its URL contains `/shorts/` (`_is_short_url`). For flat 
 2. Mark it `downloading` and write to a `tmp/` subfolder of `video_dir`.
 3. **Phase 1, video:** yt-dlp with a format string for the configured quality (`360p`, `480p`, `720p`, `1080p`, or `best`; an unknown value falls back to `720p`), merged to mp4 with ffmpeg, 3 retries and 3 fragment retries, and a progress hook that records percent, size, speed and ETA for the watch page's progress display. On error, it deletes the temporary files and marks `failed`.
 4. The merged file is renamed to `<video_id>.mp4` and temporary files are removed.
-5. **Phase 2, subtitles:** best-effort download of the languages in `subtitle_langs`. A subtitle failure does not fail the video. Afterwards, files that are not `.vtt` or whose language code fails `_SAFE_LANG_RE` are deleted, because the language ends up in a URL.
+5. **Phase 2, subtitles:** best-effort download of the languages in `subtitle_langs`. A subtitle failure does not fail the video. Afterwards, files that are not `.vtt` or whose language code fails `_SAFE_LANG_RE` are deleted, because the language ends up in a URL. Before marking the video `ready`, the downloader checks that it is still approved for some profile. A video revoked during the download is deleted instead.
 6. Mark `ready`.
 
 Status values (`pending`, `downloading`, `ready`, `failed`) are stored through `VideoStore.set_download_status` (see [Data layer](data-layer.md)) and read by `/api/download-status/{id}`.

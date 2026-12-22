@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c0ec79c35703cf740fbcd4c688a3aab7326df4acbe132ba8f651aa2cc86fd65b",
+  "pageVersion": "sha256:5d3112245c78e5afdb15b44c4ef611059b8b43c0dfdc9bc9effb74b2d9bdf618",
   "claims": [
     {
       "id": "claim_6dfad4d4eac9467582a65a13e9bad593",
-      "statement": "POST /api/v1/auth/login is limited to 5 per hour, compares the PIN with hmac.compare_digest when the profile has one, and issues a device token.",
+      "statement": "POST /api/v1/auth/login is limited to 5 per minute and 20 per hour, compares the PIN with hmac.compare_digest when the profile has one, and issues a device token.",
       "evidence": [
         {
           "resource": "repo://web/routers/api_v1.py#L120-L139",
-          "version": "repo-lines-v1:sha256:9310cfd450e68bbf1b1eef16c25284a9a8e20a02b24500267f9439e074ba4c44:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNmYzMjMzYjdmZDIyOTZhMzFjYjM0NWUyN2E2NWE1N2Y4NjUxMjU0NmI3NzhkMWJhNzA1NTM2NDVhYzhkYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODUxYmJmNDhiZGI1MWUzNmI5MGE0NWJjZmI3MjJhZWMzNGRjZDk5OGYzZTNmZjU3MDFiMmI3MWEwYzAyNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NDk1YzZlZTgxYzYxNmI1ZDk0ODdlODg2Zjc5YWE1OTc1NDA1ZjA4NjkzMGYzZWU2ZDkyMWZmOGViMzU5YjMifQ"
+          "version": "repo-lines-v1:sha256:9db1791fbd471c9501b89c490df26806cb78a0babc2f19185426f16faee3f62a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNmYzMjMzYjdmZDIyOTZhMzFjYjM0NWUyN2E2NWE1N2Y4NjUxMjU0NmI3NzhkMWJhNzA1NTM2NDVhYzhkYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODUxYmJmNDhiZGI1MWUzNmI5MGE0NWJjZmI3MjJhZWMzNGRjZDk5OGYzZTNmZjU3MDFiMmI3MWEwYzAyNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NDk1YzZlZTgxYzYxNmI1ZDk0ODdlODg2Zjc5YWE1OTc1NDA1ZjA4NjkzMGYzZWU2ZDkyMWZmOGViMzU5YjMifQ"
         }
       ]
     },
@@ -68,7 +68,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }

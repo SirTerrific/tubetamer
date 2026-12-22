@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bcac9ef94c2a1639dc3739b660509c0fe2611c2a17d6af527780fe45d5ead0b4",
+  "pageVersion": "sha256:231eba4a28316db40a717fa2631f9bf12a4552a42d4e835952e86f4879c4cb93",
   "claims": [
     {
       "id": "claim_5dbd3306e48d4e14998158a2f000b886",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://data/video_store.py",
-          "version": "repo-file-v1:sha256:f7ca94c22d838cf6978f57094bd889e959101a94c050cf31a40ac54021903974"
+          "version": "repo-file-v1:sha256:628cc4cb3dad336f35df67e90027e7b4a6cd745d3322712364659590e423ebc7"
         }
       ]
     },
@@ -17,8 +17,8 @@
       "statement": "VideoStore creates the tables profiles, videos, watch_log, channels, settings, search_log, word_filters, video_titles and device_tokens with CREATE TABLE IF NOT EXISTS.",
       "evidence": [
         {
-          "resource": "repo://data/video_store.py#L62-L184",
-          "version": "repo-lines-v1:sha256:e94df3c41f7668fb321f419eda92fb1a6eb9c149f7589656bf70e64236f88487:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNWI4ZWE5MGE5NDJiOTViZWQ1YjYxNDg3MzliOTA5M2EyN2M4ODlmOTBjOTgzMGQxNjQ4MzQxMGRkZTI1YWRlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ZjYwMzQyNGY1NDE0ZTljMGMxZDEzYzE0Y2YyYmNiNWFhODk3Yjg2ZTljNGE5YzIxNmNlNjQ3ZGVmNDliZWM2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhMDFmMWUzMGFlZjVkNDFlMDI5MGE3MTg4M2UwZDIzZDU1Y2RjODFmMGI0NDk0ZmMzYTAxYTkyNDU5Zjg3ZGY5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlYWVhYmRiMmM1OWVjOGQyYjUwMTBjMTE4Y2FmM2Q1OTEwMzc1NjdhYTc4ZTMxZDhiYzM4OTc1ZjdjNDMwOGJmIn0"
+          "resource": "repo://data/video_store.py#L62-L194",
+          "version": "repo-lines-v1:sha256:c4382023cdf45b4d7b878efd8e1e86222305d704a6c3337b94ad8f2f5ff387bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNWI1ZDg3OWZjNmI1ZmQ0OGIzMTkyNzUxNDNiMWE2MDg4ZDUzNTY3NTdiOGVmOTAzMzFkZGE0YjMyNWNiMjNhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2NWRlYTIwMjc2ODBmMTRjOWM2MjY4Zjc5YzYyNDVkZjhhMmEwYzJlOTIxOWIyMDc4OTU2NGZiYjRkOGYxNmFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NWI5N2IwYzc4OWYyZTg3ZjExMmIxNzgxNDY4ZmE2N2E2NGQ1M2IxNGI5Zjg3YzBmNTcwZDkyNDhmMTJlMDk3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZjhkYTgxZTFkNDU2ZTc3MmFhOWE2OWY0MDU3YWE2NTNlNjExNzZmYzYxNmIwOTk1NjQ5ZTNmOGJlZmZkYzQzIn0"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://data/video_store.py",
-          "version": "repo-file-v1:sha256:f7ca94c22d838cf6978f57094bd889e959101a94c050cf31a40ac54021903974"
+          "version": "repo-file-v1:sha256:628cc4cb3dad336f35df67e90027e7b4a6cd745d3322712364659590e423ebc7"
         }
       ]
     },
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://data/child_store.py",
-          "version": "repo-file-v1:sha256:cb025a54cae9faffd769267d5887823799821b400ad51e6eb536cc2e452c3bda"
+          "version": "repo-file-v1:sha256:e095c83cf74b81393a8ced38084d9a7590e3aa71dfaece1452b7faeb1b75ee7c"
         }
       ]
     },
@@ -58,11 +58,11 @@
       "evidence": [
         {
           "resource": "repo://bot/telegram_bot.py",
-          "version": "repo-file-v1:sha256:906bd66d674021d6495857995f631d013a38a8e816084be007ff93be4d27c18e"
+          "version": "repo-file-v1:sha256:d52aadab321d77e2f226900c5d347fe476d419ac0a0f68cc4f8b1c6de4e4446f"
         },
         {
           "resource": "repo://main.py",
-          "version": "repo-file-v1:sha256:1d73de1ff442c3706a522349c0d39b3ad53cb593965cef2b49463197eb40b684"
+          "version": "repo-file-v1:sha256:6b8870049a425a51b26f96ca870bb850ce3b90e9b525a4dbcd321292ac48294d"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "resource": "repo://utils.py",
-          "version": "repo-file-v1:sha256:21ddb12de6fd94d3510c5fc645fdcd15879d892df853e734f66854d5eb7f1733"
+          "version": "repo-file-v1:sha256:f1490e7d5119e2e1a0656b31c04bf1eac6b6eabc8e17ce18d88ff0ce80130bb9"
         }
       ]
     },
@@ -81,8 +81,8 @@
       "statement": "Device tokens are random URL-safe values that are stored only as SHA-256 hashes, expire after 365 days by default, and are valid only if unrevoked, unexpired and the profile still exists; last_used_at is refreshed at most once per hour.",
       "evidence": [
         {
-          "resource": "repo://data/video_store.py#L447-L502",
-          "version": "repo-lines-v1:sha256:b22f237f9611c85912625cecbe5d77b7e7bb4223bd51cd856cdb7d6c41c4e22a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2Y4MjUyN2E3NjA1ZTBmZWFlNWExYmE3ODBjNDY0ZjEyYjhkZDA3YTY0NjE5OGE4NGFiMjY0NzY5ZGY1ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YTg1NzJiODg4YjA4Zjc5Nzk4YTE5YWNhZDFlZmRhZmVkMDI3MDQyNWEzZTFjMjJkODg4ZDEwNmQ2NTY4M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNzJlOTIwNjc5MmIwNjU1YzAwODY2Y2Q3ZTg4MTg4NDM1MGM3OWJmZjY1YTcwNDkxYzQwYzI4OTA5NWVmY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYWMyZTFjOTI5YjllNGEyNDY3NDA0NDVlYTYyMmY4NmVlYTMyNjRjMWU3NjMxMzk3N2U4OGUzZTAwZWQ3YzgifQ"
+          "resource": "repo://data/video_store.py#L436-L501",
+          "version": "repo-lines-v1:sha256:7e89c46746ba764bb851ffe6c690fa6418fea12a7adb7c404e4b3c2e6718f879:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwY2JkNWExMTZjNjVjNDY4MjA4YTUzN2JlMDk2NGJmMTcxZmQ5MTk4MDA5NWZlMDgzMjMzM2FkMDRhNTg1ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzgxMWM0YTJiZjYwNGQ2MWI5MzFmOGU0MGE1YzQyOWQyM2ZhMzIxYmQwNTIxZmFkNjFjYjdiMDQ3MjAyODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNGFlYWY0NzJiNDhlYmI5ZDdlYjNmMWE4NGEwODRjMjE1NDViMmJkMWEzMGE0MGQzN2NjMmYwZjJjN2E4OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5OTMwM2VmMmJiOGYwYTRhYWIwYzEwZWIwZWJlMjBjNjIyOWQyOTBlYzczNzgwMzgwZWQ3YTliZGQyOGUxYmUifQ"
         }
       ]
     },
@@ -91,14 +91,14 @@
       "statement": "prune_old_data also deletes device tokens that have been revoked or expired for more than 30 days.",
       "evidence": [
         {
-          "resource": "repo://data/video_store.py#L1397-L1412",
-          "version": "repo-lines-v1:sha256:cd4146839117670e06b75c654812ee179951a23e308913ab774923c114f36027:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZjNlMGEwZDY0OWU3YTI2NzgzMTczMzVhNzk3MDAzY2UxMTkyMTY5NmU4NzQxZWJmNWUyOGY0NjNiNjhhOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiN2IwOTYyOGRkM2ExY2Y2ZTViOTdmMTE2ZTNhMDU1Y2RmMzc0MzIxMjdkMWE0OGM3ZjA3NTYyZjcwNTIxODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0YWYzNjA1ZDY5Yjk3NWFmNGMwZTczMzA2Njg1YWNjMGQ0MzQzYjlhOTU4NWM3ODRkODEwOTQ1YTdiMTZkYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZGU4NWFlYzhhMmUyZDUxNGI1MzY3MmY4NjJhNTZhMGU0OGVkNGZlZWE0MGY4YjMyZDYyYWYyZTRkNTNkMDgifQ"
+          "resource": "repo://data/video_store.py#L1352-L1372",
+          "version": "repo-lines-v1:sha256:ddf6d5fcabb2ef0eca690548f41e93dd185ff163c6352ce4cc517784e7299db0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZWJmYzk3Mzc0NjE0MDNlM2QyNzIzNjk0OThhNWU1YWQyNDk2N2MzYjc5YWVmZWU0YTI0NzJmMWZjMDllMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2OTA3MDNiYjg1NDFlNzEwNjlmOGNmYmZmNDY2YzFhZjQyZDVjZWY2ZjE0ZTE0NjYzMDY5MzZlMTk2YmNiM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZThhODEzNDg3YjcwMjViZTI1MGQ3M2JhMmU4NGFjYjNhMDk1MzQ5ODVjYWE2MzAwZjIzMmQ5OWRjM2UzYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYTJmZWU1MzIyMjdmYWM1ZjI5NzhkYWE0NDMzNDhiZjAwNDljNTk0ZGZiNDQ4NGM4ZDhiNDQwYTI5YjdkMjAifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:59:33.551Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T18:23:13.541Z"
   }
 }
