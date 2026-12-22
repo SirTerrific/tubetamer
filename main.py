@@ -137,11 +137,6 @@ class TubeTamer:
             state.local_playback_enabled = True
             logger.info("Local playback enabled (dir=%s, quality=%s, max=%sGB)",
                         lp_cfg.video_dir, lp_cfg.quality, lp_cfg.max_storage_gb)
-            # Wire bot callbacks for download triggers
-            if self.bot:
-                dl = self.downloader
-                self.bot.on_video_approve = lambda vid, pid: dl.enqueue(vid, pid)
-                self.bot.on_video_revoke = lambda vid: dl.delete_video_file(vid)
         else:
             state.video_downloader = None
             state.local_playback_enabled = False

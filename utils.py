@@ -1,5 +1,6 @@
 """Shared utilities for TubeTamer."""
 
+import asyncio
 import logging
 import re
 from datetime import datetime, timezone
@@ -11,6 +12,17 @@ logger = logging.getLogger(__name__)
 DAY_NAMES = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 DAY_GROUPS = {"weekdays": DAY_NAMES[:5], "weekend": DAY_NAMES[5:]}
 CAT_LABELS = {"edu": "Educational", "fun": "Entertainment"}
+
+# asyncio only holds weak references to tasks: keep them here until they finish
+_background_tasks: set[asyncio.Task] = set()
+
+
+def spawn(coro) -> asyncio.Task:
+    """Fire-and-forget a coroutine without letting it be garbage collected."""
+    task = asyncio.create_task(coro)
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
+    return task
 
 
 def get_weekday(tz_name: str = "") -> str:

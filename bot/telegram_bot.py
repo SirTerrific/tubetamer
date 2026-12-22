@@ -27,6 +27,7 @@ from bot.commands import CommandsMixin
 from bot.setup import SetupMixin
 from bot.timelimits import TimeLimitMixin
 from data.child_store import ChildStore
+from utils import spawn
 from i18n import (
     category_label,
     day_label,
@@ -216,7 +217,6 @@ class TubeTamerBot(SetupMixin, ApprovalMixin, ChannelMixin, TimeLimitMixin, Comm
         (via channel_id) for the channel row. Also backfills channel_id on the
         video row if provided.
         """
-        import asyncio
         cs = self._child_store(profile_id)
         async def _resolve():
             try:
@@ -246,7 +246,7 @@ class TubeTamerBot(SetupMixin, ApprovalMixin, ChannelMixin, TimeLimitMixin, Comm
                         logger.info(f"Resolved handle: {channel_name} → {handle}")
             except Exception as e:
                 logger.debug(f"Background channel resolve failed for {channel_name}: {e}")
-        asyncio.create_task(_resolve())
+        spawn(_resolve())
 
     async def start(self) -> None:
         """Start the bot."""

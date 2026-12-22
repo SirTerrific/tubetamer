@@ -10,6 +10,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 
 from bot.helpers import _md, _esc, _channel_md_link, _answer_bg, _edit_msg, MD2
 from youtube.extractor import format_duration, THUMB_ALLOWED_HOSTS
+from utils import spawn
 
 logger = logging.getLogger(__name__)
 
@@ -191,8 +192,7 @@ class ApprovalMixin:
         if self.on_video_change:
             self.on_video_change()
         if self.on_video_approve:
-            import asyncio
-            asyncio.create_task(self.on_video_approve(video_id, profile_id))
+            spawn(self.on_video_approve(video_id, profile_id))
 
         channel_link = _channel_md_link(video['channel_name'], video.get('channel_id'))
         yt_link = f"https://www.youtube.com/watch?v={video_id}"
@@ -363,13 +363,12 @@ class ApprovalMixin:
                 and video['status'] == 'pending')
         )
         if is_now_approved and self.on_video_approve:
-            import asyncio
-            asyncio.create_task(self.on_video_approve(video_id, profile_id))
-        elif (action in ("deny", "revoke", "blockchan") and self.on_video_revoke
+            spawn(self.on_video_approve(video_id, profile_id))
+        elif ((action in ("deny", "revoke") or (action == "blockchan" and video['status'] == 'pending'))
+              and self.on_video_revoke
               and not self.video_store.find_video_approved_for_others(video_id, profile_id)):
             # The file is shared by all profiles: keep it while another still has it approved
-            import asyncio
-            asyncio.create_task(self.on_video_revoke(video_id))
+            spawn(self.on_video_revoke(video_id))
 
         channel_link = _channel_md_link(video['channel_name'], video.get('channel_id'))
         result_text = _md(

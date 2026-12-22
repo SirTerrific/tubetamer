@@ -103,3 +103,18 @@ def test_ytdlp_logger_goes_to_the_download_log(tmp_path):
         assert records == ["[yt-dlp] a", "[yt-dlp] b", "[yt-dlp] c"]
     finally:
         store.close()
+
+
+def test_video_revoked_while_downloading_is_deleted(tmp_path, monkeypatch):
+    store, dl = _setup(tmp_path)
+    try:
+        def _download(url, opts, log):
+            store.update_status(VID, "denied")
+            (dl.video_dir / "tmp" / f"{VID}.mp4").write_bytes(b"x")
+
+        monkeypatch.setattr(vd, "_ydl_download", _download)
+        dl.subtitle_langs = ""
+        asyncio.run(dl._download(VID, "default"))
+        assert not dl.is_downloaded(VID)
+    finally:
+        store.close()

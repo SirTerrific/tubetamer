@@ -1129,3 +1129,24 @@ def test_prune_thumb_cache_removes_only_old_files(tmp_path):
     assert prune_thumb_cache(tmp_path) == 3
     assert [p.name for p in tmp_path.iterdir()] == ["d_hqdefault.jpg"]
     assert prune_thumb_cache(tmp_path / "missing") == 0
+
+
+def test_switching_profile_needs_a_single_login(auth_client):
+    """The PIN fingerprint of the previous profile must not log the next one out."""
+    store = auth_client.app.state.video_store
+    store.update_profile("default", pin="1111")
+    store.create_profile("bob", "Bob", pin="2222")
+
+    def login(profile_id, pin):
+        page = auth_client.get(f"/login?profile={profile_id}")
+        token = re.search(r'name="csrf_token"\s+value="([^"]+)"', page.text).group(1)
+        auth_client.post("/login", data={"profile_id": profile_id, "pin": pin, "csrf_token": token})
+
+    def status():
+        return auth_client.get("/api/status/dQw4w9WgXcQ").status_code
+
+    login("default", "1111")
+    assert status() == 200
+    auth_client.get("/switch-profile")
+    login("bob", "2222")
+    assert status() == 200

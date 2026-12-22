@@ -1,12 +1,12 @@
 """Shared bot helpers: markdown formatting, callback utilities, pagination."""
 
-import asyncio
 import re
 from typing import Optional
 from urllib.parse import quote
 
 import telegramify_markdown
 from telegram import InlineKeyboardButton
+from utils import spawn
 
 MD2 = "MarkdownV2"
 
@@ -48,7 +48,7 @@ def _answer_bg(query, text: str = "") -> None:
             await query.answer(text)
         except Exception:
             pass
-    asyncio.create_task(_do())
+    spawn(_do())
 
 
 def _nav_row(page: int, total: int, page_size: int, callback_prefix: str,

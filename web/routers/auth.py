@@ -12,6 +12,17 @@ from web.helpers import AVATAR_ICONS, AVATAR_COLORS, base_ctx, get_csrf_token, v
 router = APIRouter()
 
 
+def _sign_in(request: Request, profile: dict) -> None:
+    """Put a profile in the session."""
+    request.session["child_id"] = profile["id"]
+    request.session["child_name"] = profile["display_name"]
+    request.session["avatar_icon"] = profile.get("avatar_icon") or ""
+    request.session["avatar_color"] = profile.get("avatar_color") or ""
+    request.session["csrf_token"] = secrets.token_hex(32)
+    # The PIN fingerprint belongs to the previous profile: the middleware stamps a new one
+    request.session.pop("pin_fp", None)
+
+
 @router.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request, profile: str = Query("", max_length=50)):
     """Profile picker -> optional PIN entry."""
@@ -20,10 +31,7 @@ async def login_page(request: Request, profile: str = Query("", max_length=50)):
 
     # Auto-login: single profile with no PIN
     if len(profiles) == 1 and not profiles[0]["pin"]:
-        request.session["child_id"] = profiles[0]["id"]
-        request.session["child_name"] = profiles[0]["display_name"]
-        request.session["avatar_icon"] = profiles[0].get("avatar_icon") or ""
-        request.session["avatar_color"] = profiles[0].get("avatar_color") or ""
+        _sign_in(request, profiles[0])
         return RedirectResponse(url="/", status_code=303)
 
     csrf_token = get_csrf_token(request)
@@ -33,11 +41,7 @@ async def login_page(request: Request, profile: str = Query("", max_length=50)):
         p = vs.get_profile(profile) if vs else None
         if p and not p["pin"]:
             # No PIN required -- log in immediately
-            request.session["child_id"] = p["id"]
-            request.session["child_name"] = p["display_name"]
-            request.session["avatar_icon"] = p.get("avatar_icon") or ""
-            request.session["avatar_color"] = p.get("avatar_color") or ""
-            request.session["csrf_token"] = secrets.token_hex(32)
+            _sign_in(request, p)
             return RedirectResponse(url="/", status_code=303)
         if p:
             return templates.TemplateResponse(request, "login.html", {
@@ -94,21 +98,13 @@ async def login_submit(
 
     # No PIN required
     if not profile["pin"]:
-        request.session["child_id"] = profile["id"]
-        request.session["child_name"] = profile["display_name"]
-        request.session["avatar_icon"] = profile.get("avatar_icon") or ""
-        request.session["avatar_color"] = profile.get("avatar_color") or ""
-        request.session["csrf_token"] = secrets.token_hex(32)
+        _sign_in(request, profile)
         return RedirectResponse(url="/", status_code=303)
 
     # Validate PIN
     stored_pin = profile["pin"] or ""
     if pin and stored_pin and hmac.compare_digest(pin.encode(), stored_pin.encode()):
-        request.session["child_id"] = profile["id"]
-        request.session["child_name"] = profile["display_name"]
-        request.session["avatar_icon"] = profile.get("avatar_icon") or ""
-        request.session["avatar_color"] = profile.get("avatar_color") or ""
-        request.session["csrf_token"] = secrets.token_hex(32)
+        _sign_in(request, profile)
         return RedirectResponse(url="/", status_code=303)
 
     # Failed PIN

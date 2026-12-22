@@ -343,28 +343,6 @@ class TestVideoStoreWatchTracking:
         assert "part1234567" in active
         assert "done1234567" not in active
 
-    def test_get_watch_history_orders_by_last_viewed(self, video_store):
-        video_store.add_video("hist1234567", "Older", "Ch")
-        video_store.update_status("hist1234567", "approved")
-        video_store.record_view("hist1234567")
-
-        video_store.add_video("hist2345678", "Newer", "Ch")
-        video_store.update_status("hist2345678", "approved")
-        video_store.record_view("hist2345678")
-
-        video_store.conn.execute(
-            "UPDATE videos SET last_viewed_at = ? WHERE video_id = ?",
-            ("2026-03-10 12:00:00", "hist1234567"),
-        )
-        video_store.conn.execute(
-            "UPDATE videos SET last_viewed_at = ? WHERE video_id = ?",
-            ("2026-03-11 12:00:00", "hist2345678"),
-        )
-        video_store.conn.commit()
-
-        history = video_store.get_watch_history()
-        assert [video["video_id"] for video in history[:2]] == ["hist2345678", "hist1234567"]
-
     def test_get_watch_history_page(self, video_store):
         for idx in range(3):
             video_id = f"pagedhist{idx}"

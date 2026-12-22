@@ -3,6 +3,17 @@
 ## Unreleased
 
 **Fixed**
+- Switching to a profile with another PIN asked for the PIN twice
+- Blocking a channel from the card of an approved video no longer deletes its downloaded file
+- A YouTube error no longer empties the channel rows until the next refresh
+- A video revoked while downloading is deleted when the download ends
+- `deploy.sh` no longer uploads `android-tv/` (signing key), `db/` or `.git`, removes an `android-tv/` left on the server by older versions, and no longer stops the service before building
+- Background bot tasks can no longer be dropped by the garbage collector
+
+**Changed**
+- Libraries updated: yt-dlp 2026.12.12, FastAPI 0.168, uvicorn 0.58, Deno 2.9.10, and for the Android apps Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.4, Compose BOM 2026.12.00 and the other AndroidX, media, image and network libraries. The apps now compile against Android API 37.1
+
+**Fixed**
 - Every Telegram button press on a video (and `/revoke`) is logged with the action, video, profile, status and Telegram user, so an unexpected deny or file deletion can be traced
 - Tapping a pending video again (Android apps and web form) re-sends the Telegram request only if the last one is more than 10 minutes old, so a lost message is retried without spamming the parent
 - Behind a reverse proxy every client looked like the proxy's address, so all devices shared one login rate-limit bucket and the apps showed "Too many tries". The compose files now pass `FORWARDED_ALLOW_IPS`; set it to the proxy's IP or subnet (for example `172.28.0.0/16`) in `.env`

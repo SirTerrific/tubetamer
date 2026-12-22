@@ -151,10 +151,11 @@ async def _do_refresh_channel_cache(state, profile_id: str):
             channel_id_to_name[cid] = ch_name
         if isinstance(result, Exception):
             logger.error("Channel cache fetch failed for '%s': %s", ch_name, result)
-            # keep what we had: one timeout must not empty the channel for a whole TTL
             channels[cache_key] = cache["channels"].get(cache_key, [])
         else:
-            channels[cache_key] = result
+            # The extractor returns [] on failure: keep what we had, one timeout
+            # must not empty the channel for a whole TTL
+            channels[cache_key] = result or cache["channels"].get(cache_key, [])
 
     # Fetch Shorts from each channel's /shorts tab
     shorts_enabled_val = False
@@ -179,7 +180,7 @@ async def _do_refresh_channel_cache(state, profile_id: str):
                 logger.debug("Channel shorts fetch failed for '%s': %s", ch_name, result)
                 shorts[cache_key] = cache["shorts"].get(cache_key, [])
             else:
-                shorts[cache_key] = result
+                shorts[cache_key] = result or cache["shorts"].get(cache_key, [])
     else:
         shorts = {}
 
@@ -414,11 +415,6 @@ def build_active_row(state, limit: int = 50, profile_id: str = "default",
         active = [v for v in active if not title_matches_filter(v.get("title", ""), wf)]
 
     return active
-
-
-def build_requests_row(state, limit: int = 50, profile_id: str = "default") -> list[dict]:
-    """Backward-compatible alias for the old homepage row builder."""
-    return build_active_row(state, limit=limit, profile_id=profile_id)
 
 
 def _annotate_progress(videos: list[dict], child_store: ChildStore | None) -> list[dict]:

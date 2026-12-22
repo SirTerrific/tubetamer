@@ -35,6 +35,9 @@ tar -cf "$TEMP_TAR" \
     --exclude='*.log' \
     --exclude='deploy*.sh' \
     --exclude='config.yaml' \
+    --exclude='./.git' \
+    --exclude='./db' \
+    --exclude='./android-tv' \
     .
 
 echo -e "${YELLOW}Uploading and deploying...${NC}"
@@ -46,8 +49,9 @@ mkdir -p $REMOTE_PATH
 cd $REMOTE_PATH
 tar -xf /tmp/tubetamer.tar
 rm /tmp/tubetamer.tar
+# Older versions of this script uploaded android-tv/ with the APK signing key
+rm -rf ./android-tv
 [ ! -f config.yaml ] && cp config.example.yaml config.yaml && echo 'Created config.yaml - edit with your tokens!'
-docker compose down 2>/dev/null || true
 docker compose build
 docker compose up -d
 docker image prune -f

@@ -300,3 +300,28 @@ def test_cleared_profile_setting_does_not_fall_back_to_legacy_key(tmp_path):
         assert cs.get_setting("sat_schedule_start", "x") == "x"
     finally:
         store.close()
+
+
+def test_blocking_a_channel_keeps_the_file_of_an_approved_video(tmp_path):
+    bot, store = _make_bot(tmp_path)
+    try:
+        store.add_video("dQw4w9WgXcQ", "Test Video", "Test Channel", channel_id="UCtest123", profile_id="default")
+        store.update_status("dQw4w9WgXcQ", "approved", profile_id="default")
+        deleted = []
+
+        async def _revoke(video_id):
+            deleted.append(video_id)
+
+        bot.on_video_revoke = _revoke
+        bot._resolve_channel_bg = lambda *a, **k: None
+
+        async def _run():
+            await bot._cb_video_action(_DummyQuery(), "blockchan", "default", "dQw4w9WgXcQ")
+            await asyncio.sleep(0)
+
+        asyncio.run(_run())
+
+        assert deleted == []
+        assert store.get_video("dQw4w9WgXcQ")["status"] == "approved"
+    finally:
+        store.close()

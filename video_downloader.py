@@ -140,12 +140,6 @@ class VideoDownloader:
         """Return current download progress for a video, or empty dict."""
         return self._progress.get(video_id, {})
 
-    def get_file_size(self, video_id: str) -> int:
-        try:
-            p = self.video_path(video_id)
-            return p.stat().st_size if p.is_file() else 0
-        except (ValueError, OSError): return 0
-
     def storage_used_bytes(self) -> int:
         total = 0
         try:
@@ -318,6 +312,12 @@ class VideoDownloader:
                 await loop.run_in_executor(self._executor, self._download_subs, url, video_id)
             except Exception as e:
                 self.dl_log.warning("SUBS FAILED %s (video OK): %s", video_id, e)
+
+        # Revoked while downloading: the delete ran before the file existed
+        if not self.video_store.is_video_approved_anywhere(video_id):
+            await self.delete_video_file(video_id)
+            self._progress.pop(video_id, None)
+            return
 
         self.video_store.set_download_status(video_id, STATUS_READY, profile_id=profile_id)
         total_elapsed = _time.monotonic() - start_time

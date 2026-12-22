@@ -744,22 +744,6 @@ class VideoStore:
             )
             return [dict(row) for row in cursor.fetchall()]
 
-    def get_recent_requests(self, limit: int = 0, profile_id: str = "default") -> list[dict]:
-        """Get recently approved non-Short videos for a profile.
-
-        Limit is applied after the query; callers that filter rows (e.g. by
-        allowed channels) should pass limit=0 so filtering doesn't lose results.
-        """
-        with self._lock:
-            sql = ("SELECT * FROM videos WHERE status = 'approved' AND is_short = 0 AND profile_id = ? "
-                   "ORDER BY decided_at DESC, requested_at DESC")
-            params: list = [profile_id]
-            if limit:
-                sql += " LIMIT ?"
-                params.append(limit)
-            cursor = self.conn.execute(sql, params)
-            return [dict(row) for row in cursor.fetchall()]
-
     def get_active_videos(self, limit: int = 50, profile_id: str = "default") -> list[dict]:
         """Get approved non-Short videos that are still active for a profile."""
         with self._lock:
@@ -782,23 +766,6 @@ class VideoStore:
                 ORDER BY
                     CASE WHEN progress_seconds > 0 THEN 0 ELSE 1 END,
                     COALESCE(v.last_viewed_at, v.decided_at, v.requested_at) DESC
-                LIMIT ?
-                """,
-                (profile_id, limit),
-            )
-            return [dict(row) for row in cursor.fetchall()]
-
-    def get_watch_history(self, limit: int = 200, profile_id: str = "default") -> list[dict]:
-        """Get watched videos ordered by most recent watch date for a profile."""
-        with self._lock:
-            cursor = self.conn.execute(
-                """
-                SELECT *
-                FROM videos
-                WHERE status = 'approved'
-                  AND last_viewed_at IS NOT NULL
-                  AND profile_id = ?
-                ORDER BY last_viewed_at DESC, requested_at DESC
                 LIMIT ?
                 """,
                 (profile_id, limit),

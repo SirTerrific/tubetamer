@@ -10,6 +10,7 @@ from telegram.ext import ContextTypes
 
 from bot.helpers import _md, _esc, _answer_bg, _nav_row, _edit_msg, _channel_md_link, MD2, valid_pin
 from youtube.extractor import format_duration
+from utils import spawn
 
 logger = logging.getLogger(__name__)
 
@@ -546,8 +547,7 @@ class CommandsMixin:
         if self.on_video_change:
             self.on_video_change()
         if self.on_video_revoke and not self.video_store.find_video_approved_for_others(video_id, found_profile["id"]):
-            import asyncio
-            asyncio.create_task(self.on_video_revoke(video_id))
+            spawn(self.on_video_revoke(video_id))
         await update.effective_message.reply_text(
             _md(self.tr("Approval removed: {title}\nThe video is no longer watchable.", title=_esc(video["title"]))), parse_mode=MD2,
         )

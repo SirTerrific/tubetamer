@@ -61,3 +61,23 @@ def test_failed_channel_fetch_keeps_the_previous_cache(tmp_path):
         assert state.channel_caches["default"]["channels"]["UC1"]  # not wiped
     finally:
         vs.close()
+
+
+def test_empty_channel_fetch_keeps_the_previous_videos(video_store):
+    """The extractor returns [] on failure: an outage must not empty the rows."""
+    import asyncio
+    from web.cache import _do_refresh_channel_cache, get_profile_cache
+
+    async def _fail(*args, **kwargs):
+        return []
+
+    video_store.add_channel("LEGO", "allowed", channel_id="UCP-Ng5SXUEt0VE-TXqRdL6g")
+    state = SimpleNamespace(video_store=video_store, channel_caches={}, locale="en",
+                            youtube_config=None,
+                            extractor=SimpleNamespace(fetch_channel_videos=_fail))
+    old = [{"video_id": "lego1234567", "title": "Old"}]
+    get_profile_cache(state, "default")["channels"] = {"UCP-Ng5SXUEt0VE-TXqRdL6g": old}
+
+    asyncio.run(_do_refresh_channel_cache(state, "default"))
+
+    assert get_profile_cache(state, "default")["channels"]["UCP-Ng5SXUEt0VE-TXqRdL6g"] == old
