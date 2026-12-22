@@ -9,7 +9,7 @@ COPY . .
 
 # Install runtime deps: gosu, ffmpeg, deno (JS runtime for yt-dlp)
 # Deno is pinned so a rebuild of the same commit ships the same runtime; bump by hand.
-ARG DENO_VERSION=v2.9.8
+ARG DENO_VERSION=v2.9.10
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gosu ffmpeg curl unzip && rm -rf /var/lib/apt/lists/* \
     && ARCH=$(dpkg --print-architecture) \
     && if [ "$ARCH" = "amd64" ]; then DENO_ARCH="x86_64-unknown-linux-gnu"; \

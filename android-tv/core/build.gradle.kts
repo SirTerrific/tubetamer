@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.sirterrific.tubetamer.core"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         minSdk = 26
